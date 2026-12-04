@@ -12,11 +12,8 @@ const DEFAULT_DELAY = 0;
 const DEFAULT_DURATION = 0.4;
 const DEFAULT_EASE = "sine.inOut";
 
-/**
- * Configuration options for shake animations.
- */
 export interface UIShakeAnimatorOptions {
-  /** Horizontal displacement of the first swing in world units; later swings decay */
+  /** Horizontal displacement of the first swing in world units. Later swings decay. */
   amplitude: number;
   /** Rotation of the first swing in radians, swinging along with the displacement */
   rotation: number;
@@ -37,8 +34,6 @@ export class UIShakeAnimator {
   /**
    * Shakes elements horizontally around the position they rest at, with swings decaying to
    * nothing. A shake replaces the one running on the same element.
-   * @param target - Single element or array of elements to animate
-   * @param options - Animation configuration options
    * @returns Promise that resolves when animation completes or is interrupted
    */
   public static shake(

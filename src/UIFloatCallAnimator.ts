@@ -14,17 +14,17 @@ const DEFAULT_EASE = "sine.inOut";
 const DEFAULT_STOP_DURATION = 0.4;
 const DEFAULT_STOP_EASE = "power1.inOut";
 
-/**
- * Configuration options for float call animations.
- */
 export interface UIFloatCallAnimatorCallOptions {
   /** Vertical swing to each side of the rest position in world units */
   amplitude: number;
   /** Duration of a full up and down cycle in seconds */
   period: number;
-  /** Rotation to each side of the rest rotation in radians; 0 for none */
+  /** Rotation to each side of the rest rotation in radians, 0 for none */
   rotation: number;
-  /** Duration of a full rotation cycle in seconds; differing from period keeps it organic */
+  /**
+   * Duration of a full rotation cycle in seconds. A value other than period keeps the sway and
+   * the rotation out of step.
+   */
   rotationPeriod: number;
   /** GSAP easing function of each half cycle */
   ease: gsap.EaseString;
@@ -32,9 +32,6 @@ export interface UIFloatCallAnimatorCallOptions {
   onComplete: () => void;
 }
 
-/**
- * Configuration options for stopping float animations.
- */
 export interface UIFloatCallAnimatorStopOptions {
   /** Duration to return to rest position in seconds */
   duration: number;
@@ -47,10 +44,8 @@ export interface UIFloatCallAnimatorStopOptions {
  */
 export class UIFloatCallAnimator {
   /**
-   * Starts an endless floating animation: a vertical sway with an optional rocking rotation.
+   * Starts an endless floating animation, a vertical sway with an optional rocking rotation.
    * Replaces a float running on the same element.
-   * @param target - Single element or array of elements to animate
-   * @param options - Animation configuration options
    */
   public static float(
     target: UIMicroAnimatedElement | UIMicroAnimatedElement[],
@@ -71,7 +66,7 @@ export class UIFloatCallAnimator {
       floatCalls.start(
         micro,
         (rest) => {
-          // From rest a quarter cycle to one side, then endless half cycles side to side
+          /* From rest a quarter cycle to one side, then endless half cycles side to side */
           const timeline = gsap.timeline();
 
           timeline
@@ -117,8 +112,6 @@ export class UIFloatCallAnimator {
 
   /**
    * Stops the floating animation and returns elements to rest.
-   * @param target - Single element or array of elements to stop animating
-   * @param options - Stop animation configuration options
    */
   public static stopFloat(
     target: UIMicroAnimatedElement | UIMicroAnimatedElement[],

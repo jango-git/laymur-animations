@@ -19,9 +19,6 @@ const DEFAULT_EASE_OUT = "power1.in";
 const DEFAULT_STOP_DURATION = 0.25;
 const DEFAULT_STOP_EASE = "power1.inOut";
 
-/**
- * Configuration options for jump call animations.
- */
 export interface UIJumpCallAnimatorCallOptions {
   /** Height of the jump in world units */
   jumpHeight: number;
@@ -47,9 +44,6 @@ export interface UIJumpCallAnimatorCallOptions {
   onComplete: () => void;
 }
 
-/**
- * Configuration options for stopping jump animations.
- */
 export interface UIJumpCallAnimatorStopOptions {
   /** Duration to return to rest position in seconds */
   duration: number;
@@ -57,16 +51,11 @@ export interface UIJumpCallAnimatorStopOptions {
   ease: gsap.EaseString;
 }
 
-/**
- * Animator for jump call attention effects.
- */
 export class UIJumpCallAnimator {
   /**
    * Starts a jumping animation with scale and position effects, squashing around the bottom
-   * edge. Replaces a jump running on the same element; the anchor is restored once the
+   * edge. Replaces a jump running on the same element. The anchor is restored once the
    * element is back at rest.
-   * @param target - Single element or array of elements to animate
-   * @param options - Animation configuration options
    */
   public static jump(
     target: UIMicroAnimatedElement | UIMicroAnimatedElement[],
@@ -160,8 +149,6 @@ export class UIJumpCallAnimator {
 
   /**
    * Stops the jumping animation and returns elements to rest position and scale.
-   * @param target - Single element or array of elements to stop animating
-   * @param options - Stop animation configuration options
    */
   public static stopJump(
     target: UIMicroAnimatedElement | UIMicroAnimatedElement[],

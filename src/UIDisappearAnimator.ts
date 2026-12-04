@@ -17,9 +17,6 @@ const DEFAULT_EASE = "back.in(1.7)";
 const DEFAULT_ALPHA_TO = 0;
 const DEFAULT_HIDE = false;
 
-/**
- * Configuration options for disappearance animations.
- */
 export interface UIDisappearAnimatorOptions {
   /** Target X position */
   xTo: number;
@@ -41,20 +38,15 @@ export interface UIDisappearAnimatorOptions {
   ease: gsap.EaseString;
   /**
    * Whether to set the mode of the element to HIDDEN once it has disappeared, so it stops
-   * catching input; the appear animator gives the mode back
+   * catching input. The appear animator gives the mode back.
    */
   hide: boolean;
 }
 
-/**
- * Animator for element disappearance effects.
- */
 export class UIDisappearAnimator {
   /**
    * Animates elements disappearing with position, scale, and alpha transitions. Replaces an
    * appearance or disappearance running on the same element.
-   * @param target - Single element or array of elements to animate
-   * @param options - Animation configuration options
    * @returns Promise that resolves when animation completes or is interrupted
    */
   public static disappear(
@@ -96,7 +88,7 @@ export class UIDisappearAnimator {
       timeline.to(element.micro, microTarget, 0).to(element.color, colorTarget, 0);
       trackVisibility(element, timeline);
       return settle(timeline).then((completed) => {
-        // An appearance may have started since the disappearance completed
+        /* An appearance may have started since the disappearance completed */
         if (completed && hide && isVisibilityTracked(element, timeline)) {
           hideElement(element);
         }

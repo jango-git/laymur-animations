@@ -18,11 +18,10 @@ const DEFAULT_EASE_OUT = "power1.in";
 export interface UIFlashElement {
   /** Lightness offset (0 = unchanged) */
   lightness: number;
+  /** Whether the element is destroyed. The flash of a destroyed element stops. */
+  readonly destroyed?: boolean;
 }
 
-/**
- * Configuration options for flash animations.
- */
 export interface UIFlashAnimatorOptions {
   /** Lightness offset at the peak of the flash, added to the rest lightness */
   lightness: number;
@@ -47,8 +46,6 @@ export class UIFlashAnimator {
   /**
    * Lights elements up and fades them back to the lightness they rest at. A flash replaces
    * the one running on the same element.
-   * @param target - Single element or array of elements to animate
-   * @param options - Animation configuration options
    * @returns Promise that resolves when animation completes or is interrupted
    */
   public static flash(
@@ -70,11 +67,21 @@ export class UIFlashAnimator {
       previous?.timeline.kill();
       const rest = previous?.rest ?? element.lightness;
 
-      const timeline = gsap.timeline({ delay });
+      const state = { lightness: element.lightness };
+      const timeline = gsap.timeline({
+        delay,
+        onUpdate: () => {
+          if (element.destroyed === true) {
+            timeline.kill();
+          } else {
+            element.lightness = state.lightness;
+          }
+        },
+      });
       for (let i = 0; i < Math.max(Math.round(count), 1); i++) {
         timeline
-          .to(element, { lightness: rest + lightness, duration: durationIn, ease: easeIn })
-          .to(element, { lightness: rest, duration: durationOut, ease: easeOut });
+          .to(state, { lightness: rest + lightness, duration: durationIn, ease: easeIn })
+          .to(state, { lightness: rest, duration: durationOut, ease: easeOut });
       }
 
       flashes.set(element, { rest, timeline });

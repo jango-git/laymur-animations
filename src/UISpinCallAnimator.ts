@@ -18,9 +18,6 @@ const DEFAULT_EASE = "power1.inOut";
 const DEFAULT_STOP_DURATION = 0.25;
 const DEFAULT_STOP_EASE = "power1.inOut";
 
-/**
- * Configuration options for spin call animations.
- */
 export interface UISpinCallAnimatorCallOptions {
   /** Rotation angle in radians, relative to the rest rotation */
   rotation: number;
@@ -44,9 +41,6 @@ export interface UISpinCallAnimatorCallOptions {
   onComplete: () => void;
 }
 
-/**
- * Configuration options for stopping spin animations.
- */
 export interface UISpinCallAnimatorStopOptions {
   /** Duration to return to rest rotation in seconds */
   duration: number;
@@ -54,15 +48,10 @@ export interface UISpinCallAnimatorStopOptions {
   ease: gsap.EaseString;
 }
 
-/**
- * Animator for spin call attention effects.
- */
 export class UISpinCallAnimator {
   /**
    * Starts a spinning animation with rotation oscillations. Replaces a spin running on the same
-   * element; the anchor is restored once the element is back at rest.
-   * @param target - Single element or array of elements to animate
-   * @param options - Animation configuration options
+   * element. The anchor is restored once the element is back at rest.
    */
   public static spin(
     target: UIMicroAnimatedElement | UIMicroAnimatedElement[],
@@ -133,8 +122,6 @@ export class UISpinCallAnimator {
 
   /**
    * Stops the spinning animation and returns elements to rest rotation.
-   * @param target - Single element or array of elements to stop animating
-   * @param options - Stop animation configuration options
    */
   public static stopSpin(
     target: UIMicroAnimatedElement | UIMicroAnimatedElement[],

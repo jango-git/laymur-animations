@@ -8,7 +8,7 @@ const shineCalls = new UICallTracker(["x", "y"]);
 
 /**
  * Center of the sweep, taken from the first shine, and the start of the last sweep. Kept after a
- * stop: the shine then waits at the start, which is not where it rests.
+ * stop, since the shine then waits at the start, which is not where it rests.
  */
 const shineSweeps = new WeakMap<
   UIMicro,
@@ -23,9 +23,6 @@ const DEFAULT_START_WITH_COOLDOWN = true;
 const DEFAULT_DURATION = 0.6;
 const DEFAULT_EASE = "power1.inOut";
 
-/**
- * Configuration options for shine call animations.
- */
 export interface UIShineCallAnimatorCallOptions {
   /** Horizontal length of the sweep in world units, centered on the rest position */
   dx: number;
@@ -62,8 +59,6 @@ export class UIShineCallAnimator {
   /**
    * Starts sweeping the shine from one end of the vector (dx, dy) to the other, centered on
    * its rest position. Replaces a shine running on the same element.
-   * @param target - Single shine element or array of them
-   * @param options - Animation configuration options
    */
   public static shine(
     target: UIMicroAnimatedElement | UIMicroAnimatedElement[],
@@ -117,7 +112,6 @@ export class UIShineCallAnimator {
 
   /**
    * Stops the sweeps at once, leaving the shine at the start of the sweep, outside of the mask.
-   * @param target - Single shine element or array of them
    */
   public static stopShine(target: UIMicroAnimatedElement | UIMicroAnimatedElement[]): void {
     for (const element of resolveTargets(target)) {

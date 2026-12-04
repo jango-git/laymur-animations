@@ -4,6 +4,21 @@ Every notable change to laymur-animations. Versions follow semver; while the maj
 release may break the API. A release that only widens the laymur peer range is a patch. Breaking
 changes are marked.
 
+## 0.30.2 - 2026-12-04
+
+### Changed
+
+- Supports laymur 0.27 to 0.33. The laymur peer range is `>=0.27.0 <0.34.0`.
+
+### Fixed
+
+- `stopSpin`, `stopJump` and `stopTap` with a `duration` of 0 bring the anchors back to rest.
+  Before, the anchors stayed where the call had put them.
+- `flash` stops when its element is destroyed. Before, it threw on every frame and its promise
+  never settled.
+- `disappear` with `hide` resolves when its element is destroyed during it. Before, the promise
+  rejected.
+
 ## 0.30.1 - 2026-11-25
 
 ### Changed

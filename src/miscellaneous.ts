@@ -10,7 +10,7 @@ export type UIMicroProperty = "x" | "y" | "scaleX" | "scaleY" | "rotation" | "an
 /** Values of micro properties an animation comes back to */
 export type UIMicroRest = Record<UIMicroProperty, number>;
 
-/** Anchors are set, never tweened: changing them mid-animation would shift the element */
+/** Anchors are set, never tweened, since changing them mid-animation would shift the element */
 const ANCHOR_PROPERTIES: readonly UIMicroProperty[] = ["anchorX", "anchorY"];
 
 interface UICallEntry {
@@ -26,16 +26,13 @@ const visibilityAnimations = new WeakMap<UIAnimatedElement, gsap.core.Animation>
 /** Modes of elements hidden by the disappear animator, given back by the appear animator */
 const hiddenModes = new WeakMap<UIAnimatedElement, UIMode>();
 
-/**
- * Normalizes a single target or an array of targets to an array.
- */
 export function resolveTargets<T>(target: T | T[]): T[] {
   return Array.isArray(target) ? target : [target];
 }
 
 /**
  * Converts an iteration count to the gsap repeat count, which does not count the first run.
- * @param iterations Number of runs; -1 or NaN for infinite, at least one run otherwise
+ * @param iterations Number of runs, -1 or NaN for infinite. Any other value runs at least once.
  */
 export function iterationsToRepeat(iterations: number): number {
   return Number.isNaN(iterations) || iterations < 0 ? -1 : Math.max(iterations - 1, 0);
@@ -53,7 +50,7 @@ export function settle(animation: gsap.core.Animation): Promise<boolean> {
 }
 
 /**
- * Kills the appearance or disappearance running on the element; its promise resolves.
+ * Kills the appearance or disappearance running on the element. Its promise resolves.
  */
 export function stopVisibility(element: UIAnimatedElement): void {
   visibilityAnimations.get(element)?.kill();
@@ -82,7 +79,7 @@ export function isVisibilityTracked(
  * element without a mode.
  */
 export function hideElement(element: UIAnimatedElement): void {
-  if (element.mode !== undefined && element.mode !== UIMode.HIDDEN) {
+  if (element.destroyed !== true && element.mode !== undefined && element.mode !== UIMode.HIDDEN) {
     hiddenModes.set(element, element.mode);
     element.mode = UIMode.HIDDEN;
   }
@@ -93,8 +90,8 @@ export function hideElement(element: UIAnimatedElement): void {
  */
 export function restoreMode(element: UIAnimatedElement): void {
   const mode = hiddenModes.get(element);
-  if (mode !== undefined) {
-    hiddenModes.delete(element);
+  hiddenModes.delete(element);
+  if (mode !== undefined && element.destroyed !== true) {
     element.mode = mode;
   }
 }
@@ -104,7 +101,7 @@ export function restoreMode(element: UIAnimatedElement): void {
  *
  * The rest values of the properties the animator owns are taken when the element is idle and
  * kept while calls replace each other, so restarting a call mid-animation does not shift the
- * element. Stopping brings the element back to rest; anchors are restored once it is there.
+ * element. Stopping brings the element back to rest, and anchors are restored once it is there.
  */
 export class UICallTracker {
   private readonly entries = new WeakMap<UIMicro, UICallEntry>();
@@ -113,7 +110,6 @@ export class UICallTracker {
 
   /**
    * Starts a call, replacing the call or the return to rest running on the micro.
-   * @param micro Micro transform to animate
    * @param build Builds the call timeline from the rest values
    * @param onEnd Called once when the call completes, is stopped or is replaced
    */
@@ -166,7 +162,11 @@ export class UICallTracker {
   private track(micro: UIMicro, entry: UICallEntry, animation: gsap.core.Animation): void {
     entry.animation = animation;
     animation.eventCallback("onComplete", () => this.finish(micro, entry));
-    // Killed from outside, such as by gsap.killTweensOf: the element stays where it was
+    if (animation.totalProgress() === 1) {
+      this.finish(micro, entry);
+      return;
+    }
+    /* Killed from outside, such as by gsap.killTweensOf, the element stays where it was */
     animation.eventCallback("onInterrupt", () => {
       if (this.entries.get(micro) === entry) {
         this.entries.delete(micro);

@@ -55,9 +55,6 @@ interface UIPressState {
 
 const presses = new WeakMap<UIMicro, UIPressState>();
 
-/**
- * Configuration options for click animations.
- */
 export interface UIClickAnimatorOptions {
   /** X position offset during click */
   xOffset: number;
@@ -79,27 +76,18 @@ export interface UIClickAnimatorOptions {
   easeOut: gsap.EaseString;
   /**
    * Whether the hit area stays in place while the element is pressed, instead of following
-   * the shrinking element (see UIMicro.affectsInput); otherwise a release near the edge misses
+   * the shrinking element (see UIMicro.affectsInput). Without it a release near the edge misses.
    */
   keepHitArea: boolean;
 }
 
-/**
- * Configuration options for holding an element pressed.
- */
 export type UIClickAnimatorPressOptions = Pick<
   UIClickAnimatorOptions,
   "xOffset" | "yOffset" | "xScale" | "yScale" | "durationIn" | "easeIn" | "keepHitArea"
 >;
 
-/**
- * Configuration options for releasing a pressed element.
- */
 export type UIClickAnimatorReleaseOptions = Pick<UIClickAnimatorOptions, "durationOut" | "easeOut">;
 
-/**
- * Configuration options for binding press feedback to the pointer.
- */
 export type UIClickAnimatorBindOptions = UIClickAnimatorPressOptions &
   UIClickAnimatorReleaseOptions;
 
@@ -109,16 +97,11 @@ export type UIClickAnimatorBindOptions = UIClickAnimatorPressOptions &
 export type UIClickAnimatorBindElement = UIMicroAnimatedElement &
   Pick<UIDummy, "signalPointerPressed" | "signalPointerClicked" | "signalPointerCancelled">;
 
-/**
- * Animator for click feedback effects.
- */
 export class UIClickAnimator {
   /**
    * Animates elements with click feedback including position offset and scale effects,
    * relative to the transform the element rests at. A click replaces the one running on the
    * same element.
-   * @param target - Single element or array of elements to animate
-   * @param options - Animation configuration options
    * @returns Promise that resolves when animation completes or is interrupted
    */
   public static click(
@@ -185,8 +168,6 @@ export class UIClickAnimator {
   /**
    * Presses elements in and holds them there until {@link release}, relative to the transform
    * they rest at. Does nothing to an element already held pressed.
-   * @param target - Single element or array of elements to press
-   * @param options - Press configuration options
    */
   public static press(
     target: UIMicroAnimatedElement | UIMicroAnimatedElement[],
@@ -229,7 +210,7 @@ export class UIClickAnimator {
             scaleX: rest.scaleX * xScale,
             scaleY: rest.scaleY * yScale,
           };
-          // The endless empty tween keeps the call running while the element is held
+          /* The endless empty tween keeps the call running while the element is held */
           state.timeline = gsap
             .timeline()
             .to(micro, { ...state.pressed, duration: durationIn, ease: easeIn })
@@ -237,7 +218,7 @@ export class UIClickAnimator {
           return state.timeline;
         },
         () => {
-          // Replaced by a click or killed from outside rather than released
+          /* Replaced by a click or killed from outside rather than released */
           if (presses.get(micro) === state) {
             presses.delete(micro);
             if (keepHitArea) {
@@ -252,8 +233,6 @@ export class UIClickAnimator {
   /**
    * Releases elements held by {@link press} back to rest. A press released before it is fully
    * in finishes it first, so a quick tap still shows the whole click.
-   * @param target - Single element or array of elements to release
-   * @param options - Release configuration options
    * @returns Promise that resolves when the elements are back at rest or interrupted
    */
   public static release(
@@ -304,11 +283,9 @@ export class UIClickAnimator {
   }
 
   /**
-   * Drives the press feedback by the pointer: the element is pressed while a pointer holds it
+   * Drives the press feedback by the pointer. The element is pressed while a pointer holds it
    * and released on the click or cancel that ends every press it catches. Presses passed
    * through by INTERACTIVE_TRANSPARENT elements, which end with neither, are ignored.
-   * @param element - Element to bind
-   * @param options - Press and release configuration options
    * @returns Function that unbinds the element, releasing it if held
    */
   public static bind(

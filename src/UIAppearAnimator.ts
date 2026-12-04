@@ -22,9 +22,6 @@ const DEFAULT_STAGGER = 0;
 const DEFAULT_DURATION = 0.25;
 const DEFAULT_EASE = "back.out(1.7)";
 
-/**
- * Configuration options for appearance animations.
- */
 export interface UIAppearAnimatorOptions {
   /** Starting X position */
   xFrom: number;
@@ -54,16 +51,11 @@ export interface UIAppearAnimatorOptions {
   ease: gsap.EaseString;
 }
 
-/**
- * Animator for element appearance effects.
- */
 export class UIAppearAnimator {
   /**
    * Animates elements appearing with position, scale, and alpha transitions. Replaces an
    * appearance or disappearance running on the same element, and gives an element hidden by
    * the disappear animator its mode back.
-   * @param target - Single element or array of elements to animate
-   * @param options - Animation configuration options
    * @returns Promise that resolves when animation completes or is interrupted
    */
   public static appear(

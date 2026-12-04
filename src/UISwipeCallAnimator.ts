@@ -17,9 +17,6 @@ const DEFAULT_EASE_OUT = "power1.inOut";
 const DEFAULT_STOP_DURATION = 0.25;
 const DEFAULT_STOP_EASE = "power1.inOut";
 
-/**
- * Configuration options for swipe call animations.
- */
 export interface UISwipeCallAnimatorCallOptions {
   /** Horizontal displacement of the swipe vector in world units */
   dx: number;
@@ -41,9 +38,6 @@ export interface UISwipeCallAnimatorCallOptions {
   onComplete: () => void;
 }
 
-/**
- * Configuration options for stopping swipe animations.
- */
 export interface UISwipeCallAnimatorStopOptions {
   /** Duration to return to rest position in seconds */
   duration: number;
@@ -58,8 +52,6 @@ export class UISwipeCallAnimator {
   /**
    * Starts a pingpong swipe animation along the vector (dx, dy) from the rest position.
    * Replaces a swipe running on the same element.
-   * @param target - Single element or array of elements to animate
-   * @param options - Animation configuration options
    */
   public static swipe(
     target: UIMicroAnimatedElement | UIMicroAnimatedElement[],
@@ -116,8 +108,6 @@ export class UISwipeCallAnimator {
 
   /**
    * Stops the swipe animation and returns elements to rest position.
-   * @param target - Single element or array of elements to stop animating
-   * @param options - Stop animation configuration options
    */
   public static stopSwipe(
     target: UIMicroAnimatedElement | UIMicroAnimatedElement[],

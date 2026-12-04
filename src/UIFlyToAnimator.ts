@@ -13,7 +13,7 @@ const DEFAULT_DURATION = 0.6;
 const DEFAULT_EASE = "power2.in";
 
 /**
- * Element that can fly: its layout center is where the flight starts from.
+ * Element that can fly. The flight starts from its layout center.
  */
 export interface UIFlyToElement extends UIMicroAnimatedElement {
   /** Center X coordinate in world units, without the micro transform */
@@ -25,21 +25,18 @@ export interface UIFlyToElement extends UIMicroAnimatedElement {
 }
 
 /**
- * Where to fly: the center of an element, or a point in layer coordinates.
+ * The center of an element or a point in layer coordinates to fly to.
  */
 export type UIFlyToTarget =
   | { readonly centerX: number; readonly centerY: number }
   | { readonly x: number; readonly y: number };
 
-/**
- * Configuration options for fly-to animations.
- */
 export interface UIFlyToAnimatorOptions {
-  /** Height of the arc above the straight path at its middle in world units; 0 for a line */
+  /** Height of the arc above the straight path at its middle in world units, 0 for a line */
   arcHeight: number;
-  /** Target scale value on arrival; the scale is kept when not given */
+  /** Target scale value on arrival. The scale is kept when not given. */
   scaleTo: number;
-  /** Target alpha value on arrival, for elements with a color; kept when not given */
+  /** Target alpha value on arrival, for elements with a color. Kept when not given. */
   alphaTo: number;
   /** Animation delay in seconds */
   delay: number;
@@ -56,12 +53,10 @@ export interface UIFlyToAnimatorOptions {
  */
 export class UIFlyToAnimator {
   /**
-   * Flies elements along an arc to the target through their micro offset; they stay there,
+   * Flies elements along an arc to the target through their micro offset. They stay there,
    * so reset their micro transform once they are done with. A flight replaces the one
    * running on the same element.
-   * @param target - Single element or array of elements to fly
    * @param destination - Element or point to fly to
-   * @param options - Animation configuration options
    * @returns Promise that resolves when animation completes or is interrupted
    */
   public static flyTo(

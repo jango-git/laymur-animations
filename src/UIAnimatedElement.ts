@@ -1,19 +1,20 @@
 import type { UIColor, UIMicro, UIMode } from "laymur";
 
 /**
- * Interface for UI elements whose micro transform can be animated, such as UISpine.
+ * Element whose micro transform can be animated, such as UISpine.
  */
 export interface UIMicroAnimatedElement {
-  /** Micro transformation object */
   micro: UIMicro;
 }
 
 /**
- * Interface for UI elements that can be animated.
+ * Element whose micro transform, alpha and mode can be animated.
  */
 export interface UIAnimatedElement extends UIMicroAnimatedElement {
-  /** Element alpha value */
+  /** Color whose alpha is animated */
   color: UIColor;
   /** Visibility and interactivity, hidden and restored by the disappear and appear animators */
   mode?: UIMode;
+  /** Whether the element is destroyed. The mode of a destroyed element is left alone. */
+  readonly destroyed?: boolean;
 }

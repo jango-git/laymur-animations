@@ -23,9 +23,6 @@ const DEFAULT_EASE_OUT = "power1.inOut";
 const DEFAULT_STOP_DURATION = 0.25;
 const DEFAULT_STOP_EASE = "power1.inOut";
 
-/**
- * Configuration options for tap call animations.
- */
 export interface UITapCallAnimatorCallOptions {
   /** Scale factor while pressed, relative to the rest scale */
   pressScale: number;
@@ -37,7 +34,7 @@ export interface UITapCallAnimatorCallOptions {
   anchorX: number;
   /** Anchor point Y coordinate (0-1) the press scales around */
   anchorY: number;
-  /** Number of taps in a row per iteration; 2 for a double tap */
+  /** Number of taps in a row per iteration, 2 for a double tap */
   taps: number;
   /** Pause between taps in a row in seconds */
   tapInterval: number;
@@ -59,9 +56,6 @@ export interface UITapCallAnimatorCallOptions {
   onComplete: () => void;
 }
 
-/**
- * Configuration options for stopping tap animations.
- */
 export interface UITapCallAnimatorStopOptions {
   /** Duration to return to rest in seconds */
   duration: number;
@@ -74,11 +68,9 @@ export interface UITapCallAnimatorStopOptions {
  */
 export class UITapCallAnimator {
   /**
-   * Starts a tapping animation: the element presses in, shrinking and shifting, and releases.
-   * Replaces a tap running on the same element; the anchor is restored once the element is
+   * Starts a tapping animation. The element presses in, shrinking and shifting, and releases.
+   * Replaces a tap running on the same element. The anchor is restored once the element is
    * back at rest.
-   * @param target - Single element or array of elements to animate
-   * @param options - Animation configuration options
    */
   public static tap(
     target: UIMicroAnimatedElement | UIMicroAnimatedElement[],
@@ -154,8 +146,6 @@ export class UITapCallAnimator {
 
   /**
    * Stops the tapping animation and returns elements to rest.
-   * @param target - Single element or array of elements to stop animating
-   * @param options - Stop animation configuration options
    */
   public static stopTap(
     target: UIMicroAnimatedElement | UIMicroAnimatedElement[],

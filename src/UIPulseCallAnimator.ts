@@ -18,13 +18,10 @@ const DEFAULT_EASE_OUT = "power1.inOut";
 const DEFAULT_STOP_DURATION = 0.25;
 const DEFAULT_STOP_EASE = "power1.inOut";
 
-/**
- * Configuration options for pulse call animations.
- */
 export interface UIPulseCallAnimatorOptions {
   /** Scale factor for pulse effect, relative to the rest scale */
   scale: number;
-  /** Number of pulses in a row per iteration; 2 with short durations makes a heartbeat */
+  /** Number of pulses in a row per iteration, 2 with short durations for a heartbeat */
   beats: number;
   /** Number of animation iterations (-1 for infinite) */
   iterations: number;
@@ -44,11 +41,8 @@ export interface UIPulseCallAnimatorOptions {
   onComplete: () => void;
 }
 
-/**
- * Configuration options for stopping pulse animations.
- */
 export interface UIPulseCallAnimatorStopOptions {
-  /** Target scale value when stopping; the rest scale by default */
+  /** Target scale value when stopping, the rest scale by default */
   scale: number;
   /** Duration to return to rest scale in seconds */
   duration: number;
@@ -56,15 +50,10 @@ export interface UIPulseCallAnimatorStopOptions {
   ease: gsap.EaseString;
 }
 
-/**
- * Animator for pulse attention effects.
- */
 export class UIPulseCallAnimator {
   /**
    * Starts a pulsing animation with scale effects. Replaces a pulse running on the same
-   * element; the scale it rests at is kept from the first one.
-   * @param target - Single element or array of elements to animate
-   * @param options - Animation configuration options
+   * element, keeping the scale it rests at from the first one.
    */
   public static pulse(
     target: UIMicroAnimatedElement | UIMicroAnimatedElement[],
@@ -124,8 +113,6 @@ export class UIPulseCallAnimator {
 
   /**
    * Stops the pulsing animation and returns elements to rest scale.
-   * @param target - Single element or array of elements to stop animating
-   * @param options - Stop animation configuration options
    */
   public static stopPulse(
     target: UIMicroAnimatedElement | UIMicroAnimatedElement[],
