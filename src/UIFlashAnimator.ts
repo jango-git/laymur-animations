@@ -19,7 +19,7 @@ export interface UIFlashElement {
   /** Lightness offset (0 = unchanged) */
   lightness: number;
   /** Whether the element is destroyed. The flash of a destroyed element stops. */
-  readonly destroyed?: boolean;
+  readonly destroyed: boolean;
 }
 
 export interface UIFlashAnimatorOptions {
@@ -71,7 +71,7 @@ export class UIFlashAnimator {
       const timeline = gsap.timeline({
         delay,
         onUpdate: () => {
-          if (element.destroyed === true) {
+          if (element.destroyed) {
             timeline.kill();
           } else {
             element.lightness = state.lightness;

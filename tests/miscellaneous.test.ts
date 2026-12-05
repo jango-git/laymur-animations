@@ -18,8 +18,8 @@ import { advance, clearAnimations, flush } from "./helpers.js";
 
 afterEach(clearAnimations);
 
-function createStub(mode?: UIMode): UIAnimatedElement {
-  return { micro: new UIMicro(), color: new UIColor(), mode };
+function createStub(mode = UIMode.VISIBLE): UIAnimatedElement {
+  return { micro: new UIMicro(), color: new UIColor(), mode, destroyed: false };
 }
 
 describe("resolveTargets", () => {
@@ -118,13 +118,6 @@ describe("hideElement and restoreMode", () => {
     hideElement(element);
     restoreMode(element);
     expect(element.mode).toBe(UIMode.HIDDEN);
-  });
-
-  it("leaves an element without a mode as it is", () => {
-    const element = createStub();
-    hideElement(element);
-    restoreMode(element);
-    expect(element.mode).toBeUndefined();
   });
 
   it("does not touch an element that was never hidden", () => {

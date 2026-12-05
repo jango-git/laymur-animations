@@ -14,7 +14,7 @@ export interface UIAnimatedElement extends UIMicroAnimatedElement {
   /** Color whose alpha is animated */
   color: UIColor;
   /** Visibility and interactivity, hidden and restored by the disappear and appear animators */
-  mode?: UIMode;
+  mode: UIMode;
   /** Whether the element is destroyed. The mode of a destroyed element is left alone. */
-  readonly destroyed?: boolean;
+  readonly destroyed: boolean;
 }

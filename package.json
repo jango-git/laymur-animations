@@ -57,7 +57,9 @@
     "@vitest/coverage-v8": "^4.1.12",
     "eslint": "^10.14.0",
     "eslint-plugin-simple-import-sort": "^12.1.1",
+    "laymur": "^0.33.0",
     "prettier": "^3.9.10",
+    "three": "^0.179.1",
     "typescript": "^5.8.3",
     "vitest": "^4.1.12"
   }

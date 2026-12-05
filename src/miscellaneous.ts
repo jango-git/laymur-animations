@@ -75,11 +75,10 @@ export function isVisibilityTracked(
 }
 
 /**
- * Hides the element, remembering its mode for {@link restoreMode}. Does nothing for an
- * element without a mode.
+ * Hides the element, remembering its mode for {@link restoreMode}.
  */
 export function hideElement(element: UIAnimatedElement): void {
-  if (element.destroyed !== true && element.mode !== undefined && element.mode !== UIMode.HIDDEN) {
+  if (!element.destroyed && element.mode !== UIMode.HIDDEN) {
     hiddenModes.set(element, element.mode);
     element.mode = UIMode.HIDDEN;
   }
@@ -91,7 +90,7 @@ export function hideElement(element: UIAnimatedElement): void {
 export function restoreMode(element: UIAnimatedElement): void {
   const mode = hiddenModes.get(element);
   hiddenModes.delete(element);
-  if (mode !== undefined && element.destroyed !== true) {
+  if (mode !== undefined && !element.destroyed) {
     element.mode = mode;
   }
 }
