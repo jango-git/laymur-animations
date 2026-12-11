@@ -4,13 +4,14 @@ Every notable change to laymur-animations. Versions follow semver; while the maj
 release may break the API. A release that only widens the laymur peer range is a patch. Breaking
 changes are marked.
 
-## Unreleased
+## 0.31.0 - 2026-12-11
 
 ### Changed
 
 - **Breaking:** `UIAnimatedElement` requires `mode` and `destroyed`, and `UIFlashElement` requires
   `destroyed`. Laymur elements have both. An object of your own passed to `appear`, `disappear`
   or `flash` needs them too.
+- Supports laymur 0.27 to 0.34. The laymur peer range is `>=0.27.0 <0.35.0`.
 
 ## 0.30.2 - 2026-12-04
 

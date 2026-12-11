@@ -1,4 +1,4 @@
-import { UIColor, UIMicro, UIMode } from "laymur";
+import { UIMode } from "laymur";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { UIAppearAnimator } from "../src/UIAppearAnimator.js";
@@ -114,14 +114,6 @@ describe("UIDisappearAnimator", () => {
     expect(appearance.settled).toBe(true);
     advance(0.25);
     await disappearance;
-    expect(element.color.a).toBeCloseTo(0);
-  });
-
-  it("hides nothing on an element without a mode", async () => {
-    const element = { micro: new UIMicro(), color: new UIColor() };
-    const disappearance = UIDisappearAnimator.disappear(element, { hide: true });
-    advance(0.25);
-    await expect(disappearance).resolves.toBeUndefined();
     expect(element.color.a).toBeCloseTo(0);
   });
 

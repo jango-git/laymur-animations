@@ -1,4 +1,4 @@
-import { UIColor, UIMicro, UIMode } from "laymur";
+import { UIMode } from "laymur";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { UIAppearAnimator } from "../src/UIAppearAnimator.js";
@@ -161,15 +161,6 @@ describe("UIAppearAnimator", () => {
     void UIAppearAnimator.appear(element);
     advance(0.25);
     expect(element.mode).toBe(UIMode.HIDDEN);
-  });
-
-  it("animates an element without a mode", async () => {
-    const element = { micro: new UIMicro(), color: new UIColor() };
-    const appearance = UIAppearAnimator.appear(element);
-    advance(0.25);
-    await appearance;
-    expect(element.micro.scaleX).toBeCloseTo(1);
-    expect(element.color.a).toBeCloseTo(1);
   });
 
   it("finishes on an element destroyed while it appears", async () => {

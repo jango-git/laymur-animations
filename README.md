@@ -17,7 +17,7 @@ npm install laymur-animations gsap
 
 | Peer dependency | Version          |
 | --------------- | ---------------- |
-| `laymur`        | >=0.27.0 <0.34.0 |
+| `laymur`        | >=0.27.0 <0.35.0 |
 | `gsap`          | >=3.13.0 <4.0.0  |
 
 GSAP is not bundled and has its own license, see [GSAP licensing](https://gsap.com/licensing/).

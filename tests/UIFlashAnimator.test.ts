@@ -16,7 +16,7 @@ describe("UIFlashAnimator", () => {
   });
 
   it("comes back to the lightness the element rests at", async () => {
-    const element = { lightness: -0.2 };
+    const element = { lightness: -0.2, destroyed: false };
     const flash = UIFlashAnimator.flash(element, { lightness: 0.5, durationIn: 0.5 });
     const range = sample(0.5, () => element.lightness);
     expect(range.maximum).toBeCloseTo(0.3);
@@ -37,7 +37,7 @@ describe("UIFlashAnimator", () => {
   });
 
   it("flashes the given number of times in a row", async () => {
-    const element = { lightness: 0 };
+    const element = { lightness: 0, destroyed: false };
     const flash = watch(
       UIFlashAnimator.flash(element, { flashes: 3, durationIn: 0.5, durationOut: 0.5 }),
     );
@@ -58,7 +58,7 @@ describe("UIFlashAnimator", () => {
   });
 
   it("flashes at least once", async () => {
-    const element = { lightness: 0 };
+    const element = { lightness: 0, destroyed: false };
     const flash = UIFlashAnimator.flash(element, { flashes: 0 });
     const range = sample(0.38, () => element.lightness);
     expect(range.maximum).toBeGreaterThan(0.3);
@@ -66,7 +66,7 @@ describe("UIFlashAnimator", () => {
   });
 
   it("waits for the delay", () => {
-    const element = { lightness: 0 };
+    const element = { lightness: 0, destroyed: false };
     void UIFlashAnimator.flash(element, { delay: 1 });
     advance(0.95);
     expect(element.lightness).toBe(0);
@@ -75,7 +75,7 @@ describe("UIFlashAnimator", () => {
   });
 
   it("keeps the rest lightness when a flash replaces the running one", async () => {
-    const element = { lightness: 0 };
+    const element = { lightness: 0, destroyed: false };
     const first = watch(UIFlashAnimator.flash(element));
     advance(0.08);
     const second = UIFlashAnimator.flash(element);
@@ -88,7 +88,7 @@ describe("UIFlashAnimator", () => {
   });
 
   it("takes the rest lightness anew once the previous flash has ended", async () => {
-    const element = { lightness: 0 };
+    const element = { lightness: 0, destroyed: false };
     const first = UIFlashAnimator.flash(element);
     advance(0.38);
     await first;
@@ -100,7 +100,10 @@ describe("UIFlashAnimator", () => {
   });
 
   it("flashes every element of an array", async () => {
-    const elements = [{ lightness: 0 }, { lightness: 0.5 }];
+    const elements = [
+      { lightness: 0, destroyed: false },
+      { lightness: 0.5, destroyed: false },
+    ];
     const flash = UIFlashAnimator.flash(elements, { durationIn: 0.5 });
     advance(0.5);
     expect(elements[0].lightness).toBeCloseTo(0.35);
